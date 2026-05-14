@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - ZAJUNA</title>
+    <link rel="stylesheet" href="css/login.css">
+    <!-- Fuente Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- El fondo de la página usa la imagen proporcionada (estudiantes y edificios verdes) -->
+    <div class="contenedor-principal" style="background-image: url('img/fondo.png');">
+
+        <!-- ================= ENCABEZADO ================= -->
+        <header class="encabezado">
+            <div class="logos-izq">
+                <img src="" alt="Logo SENA" class="logo-sena marcador">
+                <div class="texto-certificacion">
+                    <span>CERTIFICACIÓN</span>
+                    <span>DE ALTO NIVEL</span>
+                </div>
+                <!-- Logo gov.co en azul -->
+                <img src="" alt="Logo gov.co" class="logo-gov marcador">
+            </div>
+
+            <div class="opciones-der">
+                <button class="opcion-btn">
+                    <img src="" alt="Luna" class="icono-opcion marcador"> Modo oscuro
+                </button>
+                <span class="separador">|</span>
+                <button class="opcion-btn">
+                    <img src="" alt="Persona" class="icono-opcion marcador"> Accesibilidad
+                </button>
+                <span class="separador">|</span>
+                <button class="opcion-btn">
+                    <img src="" alt="Mundo" class="icono-opcion marcador"> Español <span class="flecha-abajo">▼</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ================= CONTENIDO CENTRAL ================= -->
+        <main class="contenido-central">
+
+            <!-- Columna Izquierda (Texto de bienvenida) -->
+            <div class="columna-izq">
+                <div class="texto-bienvenida">
+                    <h2>Bienvenido a</h2>
+                    <h1>ZAJUNA</h1>
+                    <p>Tu plataforma de aprendizaje para<br>crecer, <strong>aprender</strong> y
+                        <strong>transformar</strong> tu futuro
+                    </p>
+                </div>
+
+                <!-- Tarjeta inferior de formación -->
+                <div class="tarjeta-info">
+                    <div class="icono-tarjeta">
+                        <img src="" alt="Birrete" class="marcador">
+                    </div>
+                    <div class="texto-tarjeta-info">
+                        <h3>Formación que transforma vidas</h3>
+                        <p>En el SENA creemos en el talento, la inclusión y el aprendizaje para construir un mejor
+                            futuro</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha (Formulario de Login) -->
+            <div class="columna-der">
+                <div class="tarjeta-login">
+                    <h2 class="titulo-login">Inicia sesión en <span>ZAJUNA</span></h2>
+
+                    <!-- Pestañas -->
+                    <div class="pestanas-login">
+                        <button class="pestana activa">Ingreso a Zajuna</button>
+                        <button class="pestana">Ingreso Administrativos</button>
+                        <button class="pestana">Zajuna</button>
+                    </div>
+
+                    <!-- Formulario -->
+                    <form class="formulario-login">
+                        <div class="grupo-input">
+                            <label>Tipo de Documento</label>
+                            <select>
+                                <option>Seleccion el Documento</option>
+                            </select>
+                        </div>
+
+                        <div class="grupo-input">
+                            <label>Número de Documento</label>
+                            <input type="text" placeholder="Ingresa tu número de Documento">
+                        </div>
+
+                        <div class="grupo-input">
+                            <label>Contraseña</label>
+                            <div class="input-con-icono">
+                                <img src="" alt="Candado" class="icono-input izq marcador">
+                                <input type="password" placeholder="Ingresa tu Contraseña">
+                                <img src="" alt="Ojo" class="icono-input der marcador">
+                            </div>
+                        </div>
+
+                        <div class="enlaces-ayuda">
+                            <a href="#" class="enlace-olvido">¿Olvidaste tu Contraseña?</a>
+                            <a href="#" class="enlace-inactivo">Mi usuario está inactivo o bloqueado</a>
+                        </div>
+
+                        <button type="button" class="boton-iniciar">
+                            Iniciar Sesión
+                            <div class="icono-flecha">→</div>
+                        </button>
+                    </form>
+
+                    <!-- Separador 'o' -->
+                    <div class="separador-o">
+                        <span>o</span>
+                    </div>
+
+                    <!-- Enlace Sofia Plus -->
+                    <a href="#" class="enlace-sofia">Iniciar sesión con Sofia Plus</a>
+                </div>
+
+                <!-- Redes Sociales Flotantes Laterales -->
+                <div class="redes-laterales">
+                    <a href="#" class="red-btn"><img src="" alt="Facebook" class="marcador"></a>
+                    <a href="#" class="red-btn"><img src="" alt="X" class="marcador"></a>
+                    <a href="#" class="red-btn red-rellena"><img src="" alt="YouTube" class="marcador"></a>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================= PIE DE PÁGINA FLOTANTE ================= -->
+        <footer class="pie-flotante-contenedor">
+            <div class="barra-caracteristicas">
+                <div class="caracteristica">
+                    <div class="icono-carac"><img src="" alt="Cursor" class="marcador"></div>
+                    <span>Navegación<br>fácil</span>
+                </div>
+                <div class="caracteristica">
+                    <div class="icono-carac"><img src="" alt="Lector" class="marcador"></div>
+                    <span>Compatibles con lectores<br>de pantalla</span>
+                </div>
+                <div class="caracteristica">
+                    <div class="icono-carac"><img src="" alt="Libro" class="marcador"></div>
+                    <span>Contenido en<br>lenguaje claro</span>
+                </div>
+                <div class="caracteristica">
+                    <div class="icono-carac"><img src="" alt="Auriculares" class="marcador"></div>
+                    <span>Soporte de audio</span>
+                </div>
+            </div>
+
+            <div class="enlaces-legales">
+                <p>© 2026.SENA.Todos los derechos reservados.
+                    <a href="#">Políticas de privacidad</a> |
+                    <a href="#">Términos de uso</a> |
+                    <a href="#">Mapa del sitio</a> |
+                    <a href="#">Ayuda</a>
+                </p>
+            </div>
+        </footer>
+
+    </div>
+</body>
+
+</html>

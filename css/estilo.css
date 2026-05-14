@@ -1,0 +1,876 @@
+/* =========================================================================
+   VARIABLES DE COLOR Y DISEÑO
+========================================================================= */
+:root {
+    /* Colores Principales (Basados en SENA / Zajuna) */
+    --color-verde-oscuro: #064e3b; /* Barra superior y pie de página */
+    --color-verde-sena: #009e4f;   /* Textos principales y botones */
+    --color-verde-claro: #e6f6ec;  /* Fondos suaves y bordes */
+    
+    /* Colores de Texto */
+    --color-texto-principal: #1f2937; /* Gris muy oscuro casi negro */
+    --color-texto-secundario: #4b5563; /* Gris medio para descripciones */
+    --color-blanco: #ffffff;
+    --color-fondo: #fcfcfc; /* Fondo general de la página ligeramente gris */
+    
+    /* Colores de las Tarjetas de Información */
+    --color-naranja: #f97316;
+    --color-amarillo: #eab308;
+    --color-azul: #0ea5e9;
+    --color-morado: #8b5cf6;
+    
+    /* Tipografía y Sombras */
+    --fuente-principal: 'Inter', sans-serif;
+    --sombra-tarjeta: 0 10px 15px -3px rgba(0, 158, 79, 0.08); /* Sombra con un toque verde */
+    --borde-radio-tarjeta: 16px;
+}
+
+/* =========================================================================
+   RESETEO BÁSICO (Reset CSS)
+========================================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    color: var(--color-texto-principal);
+    background-color: var(--color-fondo);
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    cursor: pointer;
+    font-family: var(--fuente-principal);
+    border: none;
+    background: none;
+}
+
+/* =========================================================================
+   CLASES DE UTILIDAD GENERALES
+========================================================================= */
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Estilos temporales para que las imágenes vacías se vean como cuadros (Marcadores) */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.imagen-marcador {
+    width: 100%;
+    height: 100%;
+    background-color: #e5e7eb;
+    min-height: 40px;
+    min-width: 40px;
+    border-radius: 4px;
+    border: 1px dashed #9ca3af;
+}
+
+.imagen-marcador.redonda {
+    border-radius: 50%;
+}
+
+/* =========================================================================
+   1. BARRA SUPERIOR (GOV.CO)
+========================================================================= */
+.barra-superior {
+    background-color: var(--color-verde-oscuro);
+    color: var(--color-blanco);
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.barra-superior-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-gov {
+    width: 80px;
+    height: 24px;
+}
+
+.texto-central {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.controles-texto {
+    display: flex;
+    gap: 15px;
+}
+
+.controles-texto button {
+    color: var(--color-blanco);
+    font-weight: bold;
+}
+
+/* =========================================================================
+   2. NAVEGACIÓN PRINCIPAL
+========================================================================= */
+.navegacion {
+    background-color: var(--color-blanco);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navegacion-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo-sena-zajuna {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icono-sena {
+    width: 35px;
+    height: 35px;
+}
+
+.texto-logo-principal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.zajuna-texto {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--color-verde-sena);
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+}
+
+.zajuna-subtexto {
+    font-size: 10px;
+    color: var(--color-texto-secundario);
+    font-weight: 500;
+}
+
+.enlaces-menu {
+    display: flex;
+    gap: 25px;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.enlaces-menu a {
+    color: var(--color-texto-principal);
+    transition: color 0.2s;
+}
+
+.enlaces-menu a:hover {
+    color: var(--color-verde-sena);
+}
+
+.iconos-usuario {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icono {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.selector-idioma {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.icono-pequeno {
+    width: 20px;
+    height: 20px;
+}
+
+.boton-iniciar-sesion {
+    background-color: var(--color-verde-oscuro);
+    color: var(--color-blanco);
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.boton-iniciar-sesion:hover {
+    background-color: #04382a;
+}
+
+/* =========================================================================
+   3. SECCIÓN HERO (BIENVENIDA)
+========================================================================= */
+.seccion-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+    /* Decoración sutil de fondo para que no se vea tan simple */
+    background: radial-gradient(circle at 10% 20%, #f0fdf4 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, #fff7ed 0%, transparent 40%);
+}
+
+/* Decoraciones esquina superior izquierda (Hero) */
+.decoracion-izq {
+    position: absolute;
+    left: -40px; /* Sobresale un poco del borde */
+    z-index: 1;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+}
+
+.forma-naranja-izq {
+    top: -20px;
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, #fdba74, #ea580c);
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    opacity: 0.7;
+    transform: rotate(20deg);
+}
+
+.forma-verde-izq {
+    top: 100px;
+    left: -60px;
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #4ade80, #166534);
+    border-radius: 50% 50% 30% 70% / 50% 50% 70% 50%;
+    opacity: 0.6;
+    transform: rotate(-15deg);
+}
+
+.contenido-texto-hero {
+    flex: 1;
+    max-width: 500px;
+    z-index: 2;
+    margin-left: 100px; /* Separar del borde izquierdo y las formas decorativas */
+}
+
+.etiqueta-bienvenida {
+    display: inline-block;
+    background-color: #fef08a; /* Amarillo suave */
+    color: #854d0e; /* Texto oscuro cálido */
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.titulo-principal {
+    font-size: 64px;
+    color: var(--color-verde-sena);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.subtitulo {
+    font-size: 24px;
+    color: var(--color-texto-principal);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.descripcion {
+    color: var(--color-texto-secundario);
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.botones-hero {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.boton-principal {
+    background-color: var(--color-verde-sena);
+    color: var(--color-blanco);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s;
+}
+
+.boton-principal:hover {
+    background-color: #008140;
+}
+
+.boton-secundario {
+    background-color: var(--color-blanco);
+    color: var(--color-verde-sena);
+    border: 1px solid var(--color-verde-sena);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s;
+}
+
+.boton-secundario:hover {
+    background-color: #f0fdf4;
+}
+
+.flecha {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Estadísticas de la sección Hero */
+.estadisticas-hero {
+    display: flex;
+    gap: 30px;
+}
+
+.estadistica {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icono-estadistica {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: var(--color-verde-claro);
+    object-fit: contain;
+}
+
+.texto-estadistica {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+}
+
+.texto-estadistica strong {
+    color: var(--color-texto-principal);
+}
+
+.texto-estadistica span {
+    color: var(--color-texto-secundario);
+}
+
+/* Imagen principal Hero */
+.imagen-hero-contenedor {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 500px;
+}
+
+.imagen-hero {
+    width: 100%;
+    max-width: 500px;
+    height: 500px;
+    object-fit: contain;
+    z-index: 10;
+    position: relative;
+}
+
+.imagen-marcador-transparente {
+    background-color: transparent; /* Permite ver el fondo orgánico si no hay imagen */
+    border: 2px dashed #9ca3af;
+}
+
+/* Formas de colores en el fondo (como la imagen) */
+.fondo-circulo-principal {
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    background-color: #e2ede5; /* El verde pálido del fondo */
+    border-radius: 50%;
+    top: 50%;
+    left: 60%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+/* =========================================================================
+   4. SECCIÓN TARJETAS (TODO LO QUE NECESITAS APRENDER)
+========================================================================= */
+.seccion-tarjetas {
+    padding: 60px 0;
+    background-color: var(--color-blanco);
+}
+
+.titulo-seccion {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 40px;
+    color: var(--color-texto-principal);
+}
+
+.titulo-seccion strong {
+    color: var(--color-verde-sena);
+}
+
+.cuadricula-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.tarjeta, .tarjeta-completa {
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-verde-claro);
+    border-radius: var(--borde-radio-tarjeta);
+    padding: 25px;
+    box-shadow: var(--sombra-tarjeta);
+    display: flex;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta:hover, .tarjeta-completa:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 20px -3px rgba(0, 158, 79, 0.12);
+}
+
+.numero-tarjeta {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--color-blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+/* Colores de los números */
+.numero-tarjeta.verde-oscuro { background-color: var(--color-verde-sena); }
+.numero-tarjeta.naranja { background-color: var(--color-naranja); }
+.numero-tarjeta.amarillo { background-color: var(--color-amarillo); }
+.numero-tarjeta.azul { background-color: var(--color-azul); }
+.numero-tarjeta.morado { background-color: var(--color-morado); }
+
+.contenido-tarjeta h4 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--color-texto-principal);
+}
+
+.contenido-tarjeta p {
+    font-size: 14px;
+    color: var(--color-texto-secundario);
+    font-style: italic;
+    line-height: 1.4;
+    padding-right: 40px; /* Evita que el texto choque con el icono flotante */
+}
+
+/* Iconos circulares dentro de las tarjetas */
+.icono-tarjeta {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #dcfce7; /* Verde claro por defecto */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icono-tarjeta img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* Colores específicos de los fondos de los iconos */
+.icono-naranja { background-color: #ffedd5; }
+.icono-amarillo { background-color: #fef9c3; }
+.icono-gris { background-color: #f3f4f6; }
+.icono-azul { background-color: #e0f2fe; }
+
+/* Tarjeta número 6 (Biblioteca) ancha */
+.tarjeta-completa {
+    align-items: center;
+    border: 2px solid #fed7aa; /* Borde naranja claro */
+    margin-top: 10px;
+}
+
+.contenido-tarjeta-completa {
+    flex: 1;
+}
+
+.contenido-tarjeta-completa h4 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: var(--color-texto-principal);
+}
+
+.contenido-tarjeta-completa p {
+    font-size: 14px;
+    color: var(--color-texto-secundario);
+    font-style: italic;
+}
+
+.tarjeta-completa .icono-tarjeta {
+    position: static;
+    background-color: #ede9fe; /* Morado claro */
+    margin-left: auto;
+    width: 70px;
+    height: 70px;
+}
+
+/* =========================================================================
+   5. SECCIÓN BANNER (VIDEO Y ENLACES)
+========================================================================= */
+.seccion-banner {
+    padding: 40px 0;
+}
+
+.banner-contenido {
+    background: linear-gradient(to right, var(--color-verde-oscuro), var(--color-verde-sena) 50%, #fef3c7 100%);
+    border-radius: 20px;
+    display: flex;
+    overflow: hidden;
+    color: var(--color-blanco);
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.texto-banner {
+    padding: 40px;
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.texto-banner h2 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.texto-banner p {
+    font-size: 15px;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.video-banner {
+    flex: 1.5;
+    position: relative;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contenedor-video {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.imagen-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8; /* Para oscurecer un poco y que resalte el botón */
+}
+
+.boton-reproducir {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    transition: transform 0.2s;
+}
+
+.boton-reproducir:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.boton-reproducir img {
+    width: 20px;
+    height: 20px;
+}
+
+.texto-video {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    font-weight: 600;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+    font-size: 15px;
+}
+
+.enlaces-banner {
+    width: 280px;
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+
+.enlace-banner {
+    color: var(--color-verde-oscuro);
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.enlace-banner:hover {
+    color: var(--color-verde-sena);
+}
+
+.icono-enlace {
+    width: 24px;
+    height: 24px;
+    margin-right: 15px;
+    object-fit: contain;
+}
+
+.flecha-derecha {
+    margin-left: auto;
+    color: var(--color-texto-secundario);
+    font-size: 12px;
+}
+
+/* =========================================================================
+   6. SECCIÓN ACCESIBILIDAD
+========================================================================= */
+.seccion-accesibilidad {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 40px;
+    background-color: var(--color-blanco);
+    border-radius: 16px;
+    border: 1px solid #fee2e2; /* Borde ligeramente rojo claro, como en la imagen */
+    margin-bottom: 40px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.item-accesibilidad {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+}
+
+.icono-accesibilidad {
+    width: 45px;
+    height: 45px;
+}
+
+.texto-accesibilidad h4 {
+    font-size: 15px;
+    color: var(--color-texto-principal);
+    margin-bottom: 2px;
+}
+
+.texto-accesibilidad p {
+    font-size: 13px;
+    color: var(--color-texto-secundario);
+}
+
+.separador-vertical {
+    width: 1px;
+    height: 50px;
+    background-color: #e2e8f0;
+    margin: 0 30px;
+}
+
+/* =========================================================================
+   7. PIE DE PÁGINA (FOOTER)
+========================================================================= */
+.pie-pagina {
+    background-color: var(--color-verde-oscuro);
+    color: var(--color-blanco);
+    padding: 30px 0;
+}
+
+.contenido-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-pie {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.texto-logo-pie {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.enlaces-legales {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+}
+
+.enlaces-legales a:hover {
+    text-decoration: underline;
+}
+
+.redes-sociales {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+}
+
+.icono-red {
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-blanco);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.icono-red:hover {
+    transform: scale(1.1);
+}
+
+.icono-red img {
+    width: 18px;
+    height: 18px;
+}
+
+/* =========================================================================
+   DISEÑO RESPONSIVO (MÓVILES Y TABLETAS)
+========================================================================= */
+@media (max-width: 1024px) {
+    .cuadricula-tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .seccion-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+    }
+    
+    .contenido-texto-hero {
+        margin-bottom: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .banner-contenido {
+        flex-direction: column;
+    }
+    
+    .enlaces-banner {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .seccion-accesibilidad {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .item-accesibilidad {
+        flex-direction: column;
+    }
+    
+    .separador-vertical {
+        width: 100%;
+        height: 1px;
+        margin: 10px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .enlaces-menu {
+        display: none; /* Oculta menú en móviles, aquí iría un menú hamburguesa */
+    }
+    
+    .titulo-principal {
+        font-size: 42px;
+    }
+    
+    .cuadricula-tarjetas {
+        grid-template-columns: 1fr;
+    }
+    
+    .contenido-pie {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .enlaces-legales {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
